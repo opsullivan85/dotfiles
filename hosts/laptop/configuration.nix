@@ -52,8 +52,6 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
 
-  services.printing.enable = true;
-
   # Built-in panel brightness: brightnessctl ships udev rules that make the
   # backlight writable by the "video" group (so no sudo needed).
   services.udev.packages = [ pkgs.brightnessctl ];
@@ -91,6 +89,8 @@
       "networkmanager"
       "wheel"
       "video"
+      "scanner"
+      "lp"
       "docker" # root-equivalent: anyone in it can mount / into a container
       "wireshark" # lets dumpcap capture packets without sudo
       "input" # read keyboards for faster-whisper-dictate's hotkey

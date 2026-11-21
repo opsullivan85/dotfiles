@@ -7,7 +7,10 @@
 }:
 
 {
-  imports = [ ./chrome.nix ];
+  imports = [
+    ./chrome.nix
+    ./printing.nix
+  ];
 
   # nano is on by default and sets EDITOR=nano system-wide; editors come from
   # home-manager (modules/tui/nvim sets EDITOR).
@@ -32,7 +35,14 @@
 
   # Nix-linked binaries (e.g. cargo builds via nixpkgs' clang) use Nix's glibc
   # loader, which ignores nix-ld, so expose the same libraries to them directly.
-  environment.variables.LD_LIBRARY_PATH = lib.makeLibraryPath config.programs.nix-ld.libraries;
+  # mkForce because SANE (hosts/printing.nix) also sets it, as a string that
+  # can't merge; its /etc/sane-libs is re-added here.
+  environment.variables.LD_LIBRARY_PATH = lib.mkForce (
+    lib.concatStringsSep ":" (
+      [ (lib.makeLibraryPath config.programs.nix-ld.libraries) ]
+      ++ lib.optional config.hardware.sane.enable "/etc/sane-libs"
+    )
+  );
 
   # Every rebuild adds a generation; without this the store only grows.
   nix.gc = {
