@@ -22,6 +22,11 @@
 
     jn.url = "github:joereynolds/jn";
     jn.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Community repack of Anthropic's official Linux .deb (beta, Ubuntu/Debian
+    # only); nixpkgs has no Claude Desktop.
+    claude-desktop.url = "github:aaddrick/claude-desktop-debian";
+    claude-desktop.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

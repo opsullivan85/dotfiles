@@ -9,6 +9,7 @@
 {
   imports = [
     ./chrome.nix
+    ./gpu.nix
     ./printing.nix
   ];
 

@@ -40,6 +40,7 @@
 
     ../../modules/gui/alacritty.nix
     ../../modules/gui/chrome.nix
+    ../../modules/gui/claude-desktop.nix
     ../../modules/gui/imv.nix
     ../../modules/gui/mpv.nix
     ../../modules/gui/record.nix

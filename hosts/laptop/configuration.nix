@@ -11,6 +11,9 @@
     ./hardware-configuration.nix
   ];
 
+  # Read by hosts/gpu.nix to pick GPU tools.
+  hardware.facter.reportPath = ./facter.json;
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10; # /boot is only 1 GB
   boot.loader.efi.canTouchEfiVariables = true;
