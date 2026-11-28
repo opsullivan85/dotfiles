@@ -55,6 +55,7 @@
     ../../modules/gui/spotify.nix
     ../../modules/gui/libreoffice.nix
     ../../modules/gui/vscode.nix
+    ../../modules/gui/minecraft.nix
 
     ../../modules/dev/python.nix
     ../../modules/dev/python-toolchain.nix
