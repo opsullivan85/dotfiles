@@ -20,6 +20,11 @@
 
   networking.hostName = "laptop";
   networking.networkmanager.enable = true;
+  # The firewall blocks unsolicited inbound traffic, which stops LAN games
+  # (Minecraft, Steam, custom servers) from reaching this machine. Trusting the
+  # Wi-Fi interface lets them through without per-game port rules. Note this
+  # applies to every network wlo1 joins, including public Wi-Fi, not only home.
+  networking.firewall.trustedInterfaces = [ "wlo1" ];
 
   time.timeZone = "America/New_York";
   i18n.defaultLocale = "en_US.UTF-8";
