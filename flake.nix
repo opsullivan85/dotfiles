@@ -20,8 +20,12 @@
     stylix.url = "github:nix-community/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Deliberately not following our nixpkgs: jn is Nim and imports std/pcre, which
+    # current nixpkgs refuses to build (pcre v1 removed). This is the nixpkgs rev jn's
+    # own flake.lock pins (the lock of a dependency is ignored, so it's repeated here).
+    # Switch back to `jn.inputs.nixpkgs.follows = "nixpkgs"` once jn builds against current nixpkgs.
     jn.url = "github:joereynolds/jn";
-    jn.inputs.nixpkgs.follows = "nixpkgs";
+    jn.inputs.nixpkgs.url = "github:nixos/nixpkgs/d233902339c02a9c334e7e593de68855ad26c4cb";
 
     # Community repack of Anthropic's official Linux .deb (beta, Ubuntu/Debian
     # only); nixpkgs has no Claude Desktop.

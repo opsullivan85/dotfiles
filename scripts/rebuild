@@ -52,6 +52,20 @@ def parse() -> tuple[argparse.Namespace, list[str]]:
     p.add_argument("-n", "--no-commit", action="store_true", help="rebuild but don't commit")
     p.add_argument("--no-check", action="store_true", help="skip the pre-commit checks")
     p.add_argument(
+        "-u",
+        "--update",
+        action="store_true",
+        help="update flake.lock first (all inputs, or just those given with --input)",
+    )
+    p.add_argument(
+        "-i",
+        "--input",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="with --update: only update this flake input (repeatable, e.g. -u -i nixpkgs)",
+    )
+    p.add_argument(
         "-t",
         "--target",
         help="flake output to build (default on NixOS: laptop; required elsewhere)",
@@ -138,6 +152,26 @@ def build_command(args: argparse.Namespace, extra: list[str]) -> tuple[list[str]
         *impure,
         *extra,
     ], f"home-manager · {target}"
+
+
+def update_inputs(inputs: list[str], log: Path) -> bool:
+    """Run `nix flake update` so the rebuild (and its commit) picks up newer pins."""
+    res = ui.run("Updating flake inputs", [*NIX, "flake", "update", *inputs], log=log, cwd=REPO)
+    if not res.ok:
+        ui.line(ui.FAIL, "Flake update failed", ui.pretty_path(log))
+        ui.note(ui.nix_error_summary(res.lines))
+        return False
+    # Nix prints "Updated input 'x':\n  'old'\n  → 'new'" for each input it moved.
+    moved = [
+        m for m in (re.match(r"\S*\s*Updated input '([^']+)'", ui.strip_ansi(r)) for r in res.lines) if m
+    ]
+    if not moved:
+        ui.line(ui.OK, "Flake inputs", "already up to date")
+        return True
+    ui.line(ui.OK, "Flake inputs", f"{len(moved)} updated")
+    for m in moved:
+        print(f"      {m.group(1)}")
+    return True
 
 
 def generation() -> str:
@@ -246,6 +280,9 @@ def main() -> int:
     log = ui.new_log("rebuild")
     started = time.monotonic()
 
+    # Before staging, so the new flake.lock is part of this rebuild's commit.
+    if (args.update or args.input) and not update_inputs(args.input, log):
+        return 1
     if not rebuild.stage(REPO):
         return 1
     ran_checks = False

@@ -39,6 +39,7 @@ Every module (file or folder) is also exported as `homeModules.<category>-<name>
 scripts/rebuild                 # stage, check, rebuild, commit  (the `rebuild` alias runs it from anywhere)
 scripts/rebuild "add tmux bar"  # same, with a commit message
 scripts/rebuild -n              # rebuild without committing
+scripts/rebuild -u              # update flake.lock first (-u -i nixpkgs for one input)
 scripts/rebuild -v              # stream the full Nix output
 ```
 
